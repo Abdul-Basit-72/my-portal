@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Assignment Submission Portal</title>
+  <style>
+    body { font-family: "Segoe UI", sans-serif; max-width: 800px; margin: 30px auto; background: #eef3f1; }
+    form, table { background: white; padding: 20px; width: 100%; box-sizing: border-box; }
+    input { display: block; width: 100%; box-sizing: border-box; padding: 10px; margin: 5px 0 15px; }
+    button { background: #14524a; color: white; padding: 12px 24px; border: 0; }
+    th, td { text-align: left; padding: 8px; }
+    .error { color: #a11; font-weight: bold; }
+  </style>
+</head>
+<body>
+  <h1>Assignment Submission Portal</h1>
+
+  {% if error %}<p class="error">{{ error }}</p>{% endif %}
+
+  <form method="post" action="/submit">
+    <label>Name <input name="name"></label>
+    <label>Registration number <input name="reg_no"></label>
+    <label>Assignment title <input name="title"></label>
+    <label>Submission URL <input name="url"></label>
+    <button>Submit</button>
+  </form>
+
+  <h2>Saved submissions</h2>
+  <table>
+    <tr><th>Name</th><th>Reg. no.</th><th>Title</th><th>URL</th></tr>
+    {% for item in submissions %}
+    <tr><td>{{ item.name }}</td><td>{{ item.reg_no }}</td><td>{{ item.title }}</td><td>{{ item.url }}</td></tr>
+    {% endfor %}
+  </table>
+</body>
+</html>

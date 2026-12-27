@@ -1,0 +1,16 @@
+.git
+.gitignore
+__pycache__
+**/__pycache__
+.pytest_cache
+data
+reports
+screenshots
+_to_delete
+jenkins
+Jenkinsfile
+Dockerfile
+compose.yaml
+.dockerignore
+*.md
+*.docx

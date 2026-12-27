@@ -1,0 +1,30 @@
+name: my-portal
+
+services:
+  portal:
+    build: .
+    image: my-portal:${TAG:-latest}
+    ports:
+      - "5000:5000"
+    environment:
+      DATA_DIR: /data
+      PORT: "5000"
+    volumes:
+      - submissions:/data
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:5000', timeout=3)"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 5s
+
+  test:
+    build: .
+    image: my-portal:${TAG:-latest}
+    command: python -m pytest -v
+    profiles: ["test"]
+
+volumes:
+  submissions:
+    name: my-portal-submissions

@@ -1,0 +1,7 @@
+__pycache__/
+.pytest_cache/
+data/
+reports/
+screenshots/
+_to_delete/
+*.docx
