@@ -77,5 +77,8 @@ Jenkins opens at http://localhost:8090. The job is a Pipeline that reads the `Je
 | Test with Compose | Runs the tests with the Compose `test` service |
 | Deploy | Updates the portal, only when both test stages pass |
 | Health Check | Waits until the portal is healthy and answers an HTTP request |
+| Push Image | Pushes the image to Docker Hub, tagged with the commit SHA |
+
+The Docker Hub login uses the Jenkins credential `dockerhub`. It is never stored in this repository.
 
 If a test fails, Deploy is skipped and the running portal and its data do not change. Test results are published as a JUnit report and test containers are removed after every run.
