@@ -5,3 +5,4 @@ reports/
 screenshots/
 _to_delete/
 *.docx
+.env

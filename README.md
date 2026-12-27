@@ -53,9 +53,19 @@ docker volume inspect my-portal-submissions
 
 ## Jenkins
 
+GitHub cannot reach a Jenkins server on localhost, so a smee.io channel relays the webhook. Create a channel at https://smee.io/new and save its address in `jenkins/.env`:
+
+```
+WEBHOOK_URL=https://smee.io/your-channel
+```
+
+Then start Jenkins and the relay:
+
 ```bash
 docker compose -f jenkins/compose.yaml up -d --build
 ```
+
+In the GitHub repository, add a webhook with the channel address as the Payload URL and `application/json` as the content type.
 
 Jenkins opens at http://localhost:8090. The job is a Pipeline that reads the `Jenkinsfile` from this repository. A GitHub webhook starts a build on every push.
 
