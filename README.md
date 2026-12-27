@@ -82,3 +82,29 @@ Jenkins opens at http://localhost:8090. The job is a Pipeline that reads the `Je
 The Docker Hub login uses the Jenkins credential `dockerhub`. It is never stored in this repository.
 
 If a test fails, Deploy is skipped and the running portal and its data do not change. Test results are published as a JUnit report and test containers are removed after every run.
+
+## Docker Hub
+
+Image URL: https://hub.docker.com/r/abdul042basit/my-portal
+
+## Screenshots
+
+### Webhook delivery
+![Webhook delivery](docs/webhook.png)
+
+### Passing build, started by a push
+![Passing build](docs/build-pass.png)
+
+### Failing build after a defect
+The later stages are shown in red, but they were skipped.
+![Failing build](docs/build-fail.png)
+
+### Corrected build
+![Corrected build](docs/build-fixed.png)
+
+### Persistence: before and after replacing the container
+![Before](docs/persistence-before.png)
+![After](docs/persistence-after.png)
+
+### Build that passes the health check and pushes the image
+![Health check and image push](docs/build-push-image.png)
