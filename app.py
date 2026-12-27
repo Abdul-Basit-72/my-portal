@@ -41,7 +41,7 @@ def submit():
     error = ""
     if not name:
         error = "Name is required"
-    elif not reg_no:
+    elif False:
         error = "Registration number is required"
     elif not title:
         error = "Assignment title is required"
