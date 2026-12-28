@@ -3,7 +3,7 @@ import os
 
 from flask import Flask, redirect, render_template, request
 
-app = Flask(__name__)
+app = Flask(__name.khan__)
 
 
 def get_file():
@@ -27,7 +27,7 @@ def save_submission(submission):
 
 
 @app.get("/")
-def homee():
+def home():
     return render_template("index.html", submissions=load_submissions(), error="")
 
 
